@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asili & Ruhdies tasks</title>
+<meta name="description" content="Asili and Ruhdies team task board, each brand in its own lane: tasks for the PR girl, graphic team, fashion designer, content creator and marketing, and creative director, with due dates, urgent flags, links to designs and drafts, and comments.">
+<link rel="icon" href="logo-en.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Asili tasks: same house style as the Asili care desk. Black rail with the logos, white page, Asili pink, grey; Inter Tight + Inter.
+   Rail lists the five teams; the page is a board (To do, In progress, In review, Done) of task cards; a drawer opens each task with its links and comments. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#000000,#f4f4f3);--mut:light-dark(#6f706e,#a9aaa8);--line:light-dark(#e3e4e2,#2b2b2b);--soft:light-dark(#f4f4f3,#1a1a1a);--grey:light-dark(#c7c8c6,#3a3b3a);--rail:#000;--pink:#ffbcd6;--pinks:light-dark(#ffe6ef,#3a2630);--pinkt:light-dark(#c4467f,#ffbcd6);--red:light-dark(#c8102e,#ff7b8c);--reds:light-dark(#ffe3e7,#43171e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.1;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--pinkt);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.rail{background:var(--rail);color:#fff;padding:22px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{padding:4px 10px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand .en{width:118px;height:auto}.brand .ar{width:52px;height:auto}
+.brand small{width:100%;display:flex;align-items:center;gap:6px;font:500 12.5px Inter;color:#c7c8c6}
+.spk{width:14px;height:14px;fill:var(--pink);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px;margin-top:22px}
+.nav h4{font:600 12px "Inter Tight";color:#c7c8c6;opacity:.7;margin:16px 12px 4px}
+.nav a{color:#fff;text-decoration:none;padding:9px 12px;border-radius:999px;opacity:.8;font-weight:500;display:flex;align-items:center;gap:10px;min-height:40px}
+.nav a:hover{opacity:1;background:#ffffff14}
+.nav a.on{opacity:1;background:var(--pink);color:#000;font-weight:600}
+.nav a i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.4;flex:none}
+.nav a.on i{opacity:1}
+.nav a b{margin-inline-start:auto;font:600 12px Inter;opacity:.75}
+.me{margin-top:18px;border-top:1px solid #ffffff22;padding:14px 10px 0;color:#c7c8c6;font-size:13px}
+.me b{display:block;color:#fff;font:600 17px "Inter Tight"}
+.me button{border:0;background:none;color:var(--pink);font-weight:600;padding:6px 0;margin-inline-end:12px}
+@media(max-width:760px){.app{grid-template-columns:1fr}.rail{position:static;height:auto;padding:14px 12px}.nav{flex-direction:row;overflow-x:auto;margin-top:12px;padding-bottom:4px}.nav{scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{flex:none;white-space:nowrap}.nav h4{display:none}.me{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px}.me b{display:inline}}
+
+.top{padding:28px max(4vw,16px) 16px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(28px,4vw,40px)}
+.top p{margin:6px 0 0;color:var(--mut)}
+.add{background:#000;color:#fff;border:0;border-radius:999px;padding:12px 24px;font:700 15px "Inter Tight";min-height:46px}
+@media(prefers-color-scheme:dark){.add{background:var(--pink);color:#000}}
+.add:hover{background:var(--pink);color:#000}
+.stats{display:flex;gap:10px;flex-wrap:wrap;padding:16px max(4vw,16px) 0}
+.st{background:var(--soft);border:0;border-radius:16px;padding:12px 18px;min-width:118px;text-align:start}
+.st b{display:block;font:700 26px "Inter Tight";letter-spacing:-.02em}.st span{color:var(--mut);font-size:13px}
+button.st:hover{outline:1.5px solid var(--ink)}
+.st.p{background:var(--pink);color:#000}.st.p span{color:#000;opacity:.7}
+.st.r{background:var(--reds)}.st.r b{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;padding:16px max(4vw,16px)}
+.tools input,.tools select{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:10px 16px;min-height:44px;font-size:16px}
+.tools input{flex:1 1 220px}
+.msg{padding:0 max(4vw,16px) 8px;color:var(--mut)}
+
+.lanes{padding:4px max(4vw,16px) 48px;display:flex;flex-direction:column;gap:26px}
+.lane h2{display:flex;align-items:center;gap:12px;font-size:20px;margin-bottom:10px}
+.lane h2 .lg{background:#000;border-radius:10px;padding:7px 12px;display:inline-flex;align-items:center}
+.lane h2 .lg img{height:22px;width:auto;display:block}
+.lane h2 small{font:500 13.5px Inter;color:var(--mut)}
+.lane.asili{--brand:#ffbcd6}.lane.ruhdies{--brand:#f9eb72}
+.lane .col{border-top:4px solid var(--brand)}
+.lanes[hidden],.lst[hidden]{display:none}
+.board{display:grid;grid-template-columns:repeat(4,minmax(190px,1fr));gap:14px;overflow-x:auto;align-items:start}
+.col{background:var(--soft);border-radius:20px;padding:12px;min-height:160px}
+.col h3{font-size:15px;display:flex;align-items:center;gap:8px;padding:4px 6px 10px}
+.col h3 span{font:600 12px Inter;background:var(--bg);border-radius:999px;padding:1px 9px;color:var(--mut)}
+.col.drop{outline:2px dashed var(--pinkt);outline-offset:-4px}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:start;width:100%;display:flex;flex-direction:column;gap:8px;position:relative}
+.card:hover{border-color:var(--ink)}
+.card.urg{box-shadow:inset 4px 0 0 var(--red)}
+.card.hi{box-shadow:inset 4px 0 0 var(--pinkt)}
+.card .t{font:600 15px/1.3 "Inter Tight"}
+.card .m{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;color:var(--mut)}
+.chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font:600 12px Inter;background:var(--soft);color:var(--ink);white-space:nowrap}
+.chip.team{background:var(--pinks);color:var(--pinkt)}
+.chip.urg{background:var(--red);color:#fff}
+.chip.hi{background:var(--pink);color:#000}
+.chip.late{background:var(--reds);color:var(--red)}
+.chip svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6}
+.empty{color:var(--mut);font-size:13.5px;padding:8px 6px}
+.more{border:1.5px dashed var(--grey);background:none;border-radius:12px;padding:8px;color:var(--mut);font-weight:600;width:100%}
+@media(max-width:760px){.board{grid-template-columns:repeat(4,minmax(78vw,1fr));scroll-snap-type:x mandatory}.col{scroll-snap-align:start}}
+.seg input[value=asili]:checked+span{background:#ffbcd6;border-color:#ffbcd6;color:#000}.seg input[value=ruhdies]:checked+span{background:#f9eb72;border-color:#f9eb72;color:#000}
+.st.ba{box-shadow:inset 0 -4px 0 #ffbcd6}.st.br{box-shadow:inset 0 -4px 0 #f9eb72}.st.on{outline:2px solid var(--ink)}
+.brand .ru{width:118px;height:auto}
+
+.dim{position:fixed;inset:0;background:#0006;opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
+.dim.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;right:0;height:100%;width:min(560px,100%);background:var(--bg);box-shadow:-12px 0 40px #0003;transform:translateX(105%);transition:transform .25s ease;display:flex;flex-direction:column;z-index:5}
+.drw.on{transform:none}
+.dh{padding:18px 22px;border-bottom:3px solid var(--pink);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dh h2{font-size:22px}
+.x{border:0;background:var(--soft);border-radius:50%;width:40px;height:40px;font-size:20px;flex:none}
+.db{padding:18px 22px;overflow-y:auto;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.fl{display:flex;flex-direction:column;gap:5px}.fl.w{grid-column:1/-1}
+.fl>span{font:600 13.5px "Inter Tight"}.fl>span b{color:var(--pinkt)}
+.fl input,.fl select,.fl textarea{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px;width:100%}
+.fl textarea{min-height:96px;resize:vertical}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{position:relative}.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font:600 13.5px "Inter Tight";cursor:pointer}
+.seg input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg input[value=Urgent]:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.seg input[value=High]:checked+span{background:var(--pink);border-color:var(--pink);color:#000}
+.seg input:focus-visible+span{outline:2px solid var(--pinkt);outline-offset:2px}
+.links{display:flex;flex-direction:column;gap:8px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 40px;gap:8px}
+.lr input{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:9px 11px;font-size:15px;min-height:42px;width:100%}
+.rm{border:0;background:var(--soft);border-radius:50%;width:40px;height:40px;font-size:18px;color:var(--mut)}
+.ghost{border:1.5px dashed var(--grey);background:none;border-radius:999px;padding:8px 16px;font-weight:600;min-height:40px;align-self:flex-start}
+.lv{display:flex;flex-direction:column;gap:6px}
+.lv a{color:var(--pinkt);font-weight:600;word-break:break-all}
+.warn{grid-column:1/-1;background:var(--pinks);border-radius:12px;padding:10px 12px;font-size:14px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.df .add{flex:1}
+.del{border:0;background:none;color:var(--red);font-weight:600;min-height:44px}
+.meta{font-size:12.5px;color:var(--mut);width:100%}
+.cm{grid-column:1/-1;border-top:1px dashed var(--grey);padding-top:16px;margin-top:4px}
+.cm h3{font-size:16px;margin-bottom:10px}
+.cmlist{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.c{background:var(--soft);border-radius:14px;padding:10px 12px}
+.c.mine{background:var(--pinks)}
+.c header{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mut)}
+.c header b{color:var(--ink);font:600 13.5px "Inter Tight"}
+.c p{margin:4px 0 0;white-space:pre-wrap;word-break:break-word}
+.cmf{display:flex;gap:8px;align-items:flex-end}
+.cmf textarea{flex:1;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px;max-height:160px;resize:vertical}
+.cmf button{border:0;background:#000;color:#fff;border-radius:999px;padding:0 18px;min-height:44px;font-weight:600}
+@media(prefers-color-scheme:dark){.cmf button{background:var(--pink);color:#000}}
+@media(max-width:480px){.db{grid-template-columns:1fr}.lr{grid-template-columns:1fr 40px}.lr input:first-child{grid-column:1/-1}}
+
+.card{cursor:pointer}
+.card .qm{align-self:flex-start;border:1.5px solid var(--line);background:var(--bg);border-radius:999px;font:600 12px Inter;padding:4px 11px;color:var(--mut);min-height:30px}
+.card .qm:hover,.card .qm:focus-visible{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font-size:12.5px;color:var(--mut)}.who b{color:var(--ink);font-weight:600}.who .nw{white-space:nowrap}.who .ar{color:var(--pinkt);font-weight:700}
+.asg{font-size:12.5px;color:var(--mut);margin-top:2px}
+.av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 10.5px Inter;flex:none}
+.prog{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}
+.prog i{flex:1;height:5px;border-radius:99px;background:var(--line);overflow:hidden;display:block}.prog i b{display:block;height:100%;background:var(--ink);border-radius:99px}
+.prog.full i b{background:#1a7f37}
+.camp{font:600 11.5px Inter;color:var(--mut);text-transform:uppercase;letter-spacing:.04em}
+.qa{display:flex;gap:6px;margin-top:2px}
+.qa input{flex:1;border:1.5px dashed var(--grey);background:transparent;border-radius:12px;padding:8px 10px;font-size:14px;min-height:40px}
+.qa input:focus{border-style:solid;background:var(--bg)}
+.vt{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.vt button{border:0;background:none;border-radius:999px;padding:7px 14px;font-weight:600;min-height:36px}
+.vt button.on{background:var(--ink);color:var(--bg)}
+.lst{padding:4px max(4vw,16px) 48px;overflow-x:auto}
+.lst table{border-collapse:collapse;width:100%;font-size:14px}
+.lst th{text-align:start;font:600 12.5px "Inter Tight";color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.lst td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.lst td.tt{white-space:normal;min-width:220px;font-weight:600}
+.lst tbody tr{cursor:pointer}.lst tbody tr:hover{background:var(--soft)}
+.lst select{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 10px;font-size:13.5px}
+.bdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px;vertical-align:middle}
+.ck{display:flex;flex-direction:column;gap:6px}
+.cr{display:grid;grid-template-columns:28px minmax(0,1fr) 36px;gap:6px;align-items:center}
+.cr input[type=checkbox]{width:20px;height:20px;accent-color:#000;margin:0 4px}
+.cr input[type=text]{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:8px 10px;font-size:15px;min-height:40px;width:100%}
+.cr.done input[type=text]{text-decoration:line-through;color:var(--mut)}
+.cr .rm{width:36px;height:36px}
+.ckbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hist{grid-column:1/-1;border-top:1px dashed var(--grey);padding-top:14px}
+.hist h3{font-size:15px;margin-bottom:6px}
+.hist li{font-size:13px;color:var(--mut);margin:3px 0}.hist li b{color:var(--ink);font-weight:600}
+.hist ul{margin:0;padding-inline-start:18px}
+.df .ghost{align-self:center}
+#gate{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center;padding:20px;overflow-y:auto}
+#gate[hidden]{display:none}
+#gate .gc{background:var(--bg);border-radius:24px;padding:28px 24px;width:min(400px,100%);display:flex;flex-direction:column;gap:12px}
+#gate .lg{background:#000;border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:center;gap:18px}
+#gate .lg img{height:auto}#gate h2{font-size:26px}#gate p{margin:0;color:var(--mut)}
+#gate input{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:12px;font-size:16px;min-height:48px;width:100%}
+#gErr{color:var(--red);font-size:14px;min-height:1em}
+.usr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;grid-column:1/-1}
+.usr b{font-weight:600}.usr small{color:var(--mut)}.usr .sp{flex:1}
+.usr button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:600;min-height:34px}
+.usr button.rmu{color:var(--red)}
+.pwbox{grid-column:1/-1;background:var(--pink);color:#000;border-radius:10px;padding:8px 12px;font:600 15px "Inter Tight";user-select:all}
+#who{position:fixed;inset:0;z-index:8;background:#000c;display:grid;place-items:center;padding:20px}
+#who[hidden]{display:none}
+#who .wc{background:var(--bg);border-radius:24px;padding:28px 24px;width:min(400px,100%);display:flex;flex-direction:column;gap:12px}
+#who h2{font-size:26px}#who p{margin:0;color:var(--mut)}
+#who select{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:12px;font-size:16px;min-height:48px;width:100%}
+#who .lg{background:#000;border-radius:16px;padding:16px;display:flex;align-items:center;justify-content:center;gap:16px}
+#who .lg .en{width:120px}#who .lg .ar{width:54px}
+</style></head><body>
+<div class="app">
+<aside class="rail"><div class="brand"><img class="en" src="logo-en.png" alt="Asili" width="118" height="50"><img class="ar" src="logo-ar.png" alt="أصيلي" width="52" height="47"><img class="ru" src="logo-ruhdies.png" alt="Ruhdies" width="118" height="27"><small><svg class="spk" viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10C13 11 11 13 10 20C9 13 7 11 0 10C7 9 9 7 10 0Z"/></svg>Team tasks · both brands</small></div>
+<nav class="nav" id="nav"></nav>
+<div class="me" id="meBox" hidden><span>Signed in as</span><b id="meName"></b><button type="button" id="meChg">Change password</button><button type="button" id="meOut">Sign out</button><button type="button" id="teamBtn" hidden>Team accounts</button></div></aside>
+<main>
+<header class="top"><div><h1 id="title">All tasks</h1><p id="sub">Asili and Ruhdies, each in its own lane.</p></div><button class="add" id="addBtn">+ New task</button></header>
+<div class="stats" id="stats"></div>
+<div class="tools"><select id="fb" aria-label="Brand"><option value="">Both brands</option><option value="asili">Asili only</option><option value="ruhdies">Ruhdies only</option></select><input id="q" type="search" placeholder="Search tasks, links, comments…" aria-label="Search tasks"><select id="fp" aria-label="Priority"><option value="">All priorities</option><option>Urgent</option><option>High</option><option>Normal</option></select><select id="fd" aria-label="Due"><option value="">Any due date</option><option value="late">Overdue</option><option value="week">Due in 7 days</option><option value="none">No due date</option></select><select id="fa" aria-label="Assigned to"><option value="">Anyone</option></select><div class="vt" role="group" aria-label="View"><button type="button" data-vw="board" class="on">Board</button><button type="button" data-vw="list">List</button></div></div>
+<div class="msg" id="msg" role="status">Connecting…</div>
+<div class="lanes" id="board"></div><div class="lst" id="list" hidden></div>
+</main></div>
+
+<div class="dim" id="dim"></div>
+<form class="drw" id="drw" novalidate aria-labelledby="dt"><div class="dh"><h2 id="dt">New task</h2><button type="button" class="x" id="xb" aria-label="Close">×</button></div>
+<div class="db" id="dbody"></div><div class="df" id="dfoot"></div></form>
+
+<form id="gate" hidden novalidate><div class="gc"><div class="lg"><img src="logo-en.png" alt="Asili" width="110"><img src="logo-ruhdies.png" alt="Ruhdies" width="120"></div>
+<h2>Team tasks</h2><p>Sign in with your email and the password you were given.</p>
+<input id="gEmail" type="email" autocomplete="username" placeholder="Email" aria-label="Email"><input id="gPw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+<div id="gErr" role="alert"></div><button class="add" id="gBtn">Sign in</button></div></form>
+
+<script>
+{
+const TEAMS=[['pr','PR'],['graphic','Graphic team'],['fashion','Fashion designer'],['content','Content & marketing'],['creative','Creative director']];
+const BRANDS=[['asili','Asili','logo-en.png'],['ruhdies','Ruhdies','logo-ruhdies.png']];
+const brandOf=t=>t.brand==='ruhdies'?'ruhdies':'asili';
+const STATUSES=['To do','In progress','In review','Done'];
+const PRIOS=['Normal','High','Urgent'];
+const TYPES={pr:['Influencer outreach','Gifting / PR package','Press & media','Collaboration','Event','Follow-up'],
+ graphic:['Post','Story','Carousel','Reel cover','Ad creative','Website banner','Packaging / print'],
+ fashion:['Sketch / concept','Tech pack','Sample','Fitting','Fabric sourcing','Production check'],
+ content:['Reel / TikTok','Photoshoot','Caption & copy','Ad campaign','Content calendar','Performance report'],
+ creative:['Moodboard','Shoot direction','Campaign concept','Review & approval','Brand guidelines']};
+const STEPS={pr:['List of names ready','Message sent','Reply received','Package / details sent','Posted & followed up'],
+ graphic:['Brief received','First draft','Feedback from creative director','Final files exported','Uploaded / sent'],
+ fashion:['Concept & sketch','Tech pack','Sample made','Fitting & fixes','Approved for production'],
+ content:['Idea & script','Shoot','Edit','Caption & hashtags','Approved','Posted'],
+ creative:['Brief','Moodboard / direction','Team review','Final approval']};
+const NEXT={'To do':'In progress','In progress':'In review','In review':'Done'};
+const initials=n=>String(n||'').replace(/[^\p{L}\p{N} ]/gu,' ').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?';
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const DEF_PEOPLE=['Mariam','Hams','Hania','Khadija','Aisha','Rana','Reem','Randa','Rawan'];
+const DEF_ROLE={Hams:'Brand owner',Hania:'Manager'};
+const DEF_PT={Khadija:'pr',Aisha:'graphic',Rana:'graphic',Reem:'fashion',Randa:'content',Rawan:'creative'};
+function teamFromText(x){x=String(x||'').toLowerCase().trim();if(!x)return '';if(/^pr\b|public/.test(x))return 'pr';if(x.startsWith('graph')||x.startsWith('design')&&!x.includes('fashion'))return 'graphic';if(x.startsWith('fash'))return 'fashion';if(x.startsWith('cont')||x.startsWith('mark'))return 'content';if(x.startsWith('creat'))return 'creative';return ''}
+function parsePeople(lines){const names=[],teams={},roles={};lines.forEach(l=>{const m=/^(.*?)\s*(?:[–—-]|\()\s*([^)]*?)\)?\s*$/.exec(l);const n=(m&&m[1]?m[1]:l).trim(),raw=m?m[2].trim():'',tm=teamFromText(raw);if(!n||names.includes(n))return;names.push(n);if(tm)teams[n]=tm;else if(raw)roles[n]=raw.slice(0,40)});return {names,teams,roles}}
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store=(k,v)=>{try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const plusDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');return m?+m[3]+' '+M[m[2]-1]:''};
+const when=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const teamName=id=>(TEAMS.find(t=>t[0]===id)||[,''])[1];
+const ICON_LINK='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L10.5 8M9 11.5l-1.2 1.2a2.5 2.5 0 0 1-3.5-3.5L5.5 8"/></svg>';
+const ICON_CM='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11v7h-6l-3 2.5v-2.5h-2z"/></svg>';
+
+let db=null,user=null,me=null,admin=false,myName=store('tasks-site-me')||'',people=DEF_PEOPLE.slice(),PT={...DEF_PT},PR={...DEF_ROLE};
+const aBy=t=>t.assignee?(t.assignedBy||t.byName||''):'';
+const plabel=n=>PT[n]?n+' · '+teamName(PT[n]):PR[n]?n+' · '+PR[n]:n;
+let tasks=[],comments={},acts={},view='all',edit=null,mode='task',unsubC=null,unsubA=null,vw=store('tasks-site-view')||'board',dup=null;
+
+function nav(){const open=tasks.filter(t=>t.status!=='Done');
+ const cnt=f=>open.filter(f).length;
+ $('#nav').innerHTML=`<a href="#all" data-v="all"><i></i>All tasks<b>${open.length||''}</b></a><a href="#urgent" data-v="urgent"><i></i>Urgent<b>${cnt(t=>t.prio==='Urgent')||''}</b></a><a href="#mine" data-v="mine"><i></i>Assigned to me<b>${myName?cnt(t=>t.assignee===myName||(!!myTeam()&&t.team===myTeam()&&!t.assignee))||'':''}</b></a><a href="#byme" data-v="byme"><i></i>Assigned from me<b>${myName?cnt(t=>t.assignee&&aBy(t)===myName&&t.assignee!==myName)||'':''}</b></a><h4>Teams</h4>`+
+  TEAMS.map(([id,n])=>`<a href="#${id}" data-v="${id}"><i></i>${esc(n)}<b>${cnt(t=>t.team===id)||''}</b></a>`).join('');
+ document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===view))}
+function myTeam(){if(PT[myName])return PT[myName];const n=(myName||'').toLowerCase();if(n.startsWith('pr'))return 'pr';if(n.startsWith('graphic'))return 'graphic';if(n.startsWith('fashion'))return 'fashion';if(n.startsWith('content'))return 'content';if(n.startsWith('creative'))return 'creative';return ''}
+function inView(t){if(view==='all')return true;if(view==='urgent')return t.prio==='Urgent'&&t.status!=='Done';if(view==='byme')return !!myName&&!!t.assignee&&aBy(t)===myName&&t.assignee!==myName;if(view==='mine')return (!!myName&&t.assignee===myName)||(!!myTeam()&&t.team===myTeam()&&!t.assignee);return t.team===view}
+function filtered(){const q=$('#q').value.trim().toLowerCase(),p=$('#fp').value,b=$('#fb').value,fa=$('#fa').value,d=$('#fd').value,td=today(),wk=plusDays(7);
+ return tasks.filter(t=>inView(t)&&(!b||brandOf(t)===b)&&(!fa||(fa==='__none'?!t.assignee:t.assignee===fa))&&(!p||(t.prio||'Normal')===p)&&(!d||(d==='late'?(t.due&&t.due<td&&t.status!=='Done'):d==='week'?(t.due&&t.due>=td&&t.due<=wk):!t.due))&&
+  (!q||[t.title,t.details,t.assignee,t.type,t.campaign,...(t.checklist||[]).map(c=>c.t),teamName(t.team),...(t.links||[]).flatMap(l=>[l.l,l.u]),...((comments[t._id]||[]).map(c=>c.text))].some(x=>String(x||'').toLowerCase().includes(q))))}
+const ord={Urgent:0,High:1,Normal:2};
+function render(){nav();
+ const head={all:['All tasks','Asili and Ruhdies, each in its own lane.'],urgent:['Urgent','Urgent tasks that are still open.'],byme:['Assigned from me','Tasks you gave to someone else, so you can follow up.'],mine:['Assigned to me',myTeam()?'Tasks for '+teamName(myTeam())+'.':'Pick your team under “Change” to see your tasks here.']}[view]||[teamName(view),'Tasks for the '+teamName(view).toLowerCase()+'.'];
+ $('#title').textContent=head[0];$('#sub').textContent=head[1];
+ const scope=tasks.filter(inView),td=today(),open=scope.filter(t=>t.status!=='Done');
+ const late=open.filter(t=>t.due&&t.due<td).length,urg=open.filter(t=>t.prio==='Urgent').length,dueWk=open.filter(t=>t.due&&t.due>=td&&t.due<=plusDays(7)).length;
+ $('#stats').innerHTML=BRANDS.map(([id,n])=>`<button type="button" class="st ${id==='asili'?'ba':'br'} ${$('#fb').value===id?'on':''}" data-b="${id}"><b>${open.filter(t=>brandOf(t)===id).length}</b><span>${n} open</span></button>`).join('')+(urg?`<button type="button" class="st p" data-f="urgent"><b>${urg}</b><span>Urgent</span></button>`:`<div class="st"><b>0</b><span>Urgent</span></div>`)+(late?`<button type="button" class="st r" data-f="late"><b>${late}</b><span>Overdue</span></button>`:`<div class="st"><b>0</b><span>Overdue</span></div>`)+`<button type="button" class="st" data-f="week"><b>${dueWk}</b><span>Due in 7 days</span></button>`;
+ const r=filtered(),bf=$('#fb').value;
+ fillAssignee();
+ document.querySelectorAll('.vt button').forEach(b=>b.classList.toggle('on',b.dataset.vw===vw));
+ $('#board').hidden=vw!=='board';$('#list').hidden=vw!=='list';
+ if(vw==='list'){renderList(r);return}
+ $('#board').innerHTML=BRANDS.filter(([id])=>!bf||bf===id).map(([bid,bn,logo])=>{const rb=r.filter(t=>brandOf(t)===bid),ob=rb.filter(t=>t.status!=='Done').length;
+ return `<section class="lane ${bid}" data-b="${bid}" aria-label="${bn} tasks"><h2><span class="lg"><img src="${logo}" alt="${bn}"></span><small>${ob} open</small></h2><div class="board">`+STATUSES.map(s=>{const list=rb.filter(t=>(t.status||'To do')===s).sort((a,b)=>s==='Done'?(b.ets||b.ts)-(a.ets||a.ts):(ord[a.prio||'Normal']-ord[b.prio||'Normal'])||((a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:0)||(b.ts-a.ts));
+  const shown=s==='Done'?list.slice(0,30):list;
+  return `<section class="col" data-s="${esc(s)}" data-b="${bid}" aria-label="${bn}: ${esc(s)}"><h3>${esc(s)} <span>${list.length}</span></h3><div class="cards">${shown.map(card).join('')||'<p class="empty">'+(s==='To do'&&!rb.length?'No '+bn+' tasks here yet.':'Nothing here.')+'</p>'}${s==='Done'&&list.length>30?`<p class="empty">Showing the latest 30 of ${list.length}. Search to find older ones.</p>`:''}${s!=='Done'?`<form class="qa" data-b="${bid}" data-s="${esc(s)}"><input placeholder="+ Quick add, then Enter" aria-label="Quick add a ${bn} task to ${esc(s)}" maxlength="200"></form>`:''}</div></section>`}).join('')+'</div></section>'}).join('')}
+function card(t){const td=today(),late=t.due&&t.due<td&&t.status!=='Done',nc=(comments[t._id]||[]).length,nl=(t.links||[]).length,cl=t.checklist||[],cd=cl.filter(c=>c.done).length,nx=NEXT[t.status||'To do'];
+ return `<div class="card ${t.prio==='Urgent'?'urg':t.prio==='High'?'hi':''}" data-id="${esc(t._id)}" draggable="true" tabindex="0" role="button" aria-label="${esc(t.title)}">${t.campaign?`<span class="camp">${esc(t.campaign)}</span>`:''}<span class="t">${esc(t.title)}</span>${cl.length?`<span class="prog ${cd===cl.length?'full':''}"><i><b style="width:${Math.round(cd/cl.length*100)}%"></b></i>${cd}/${cl.length}</span>`:''}${t.assignee?`<span class="who"><span class="av" aria-hidden="true">${esc(initials(t.assignee))}</span>${aBy(t)&&aBy(t)!==t.assignee?`<span class="nw">From <b>${esc(aBy(t))}</b> <span class="ar" aria-hidden="true">→</span></span>`:''}<span class="nw">To <b>${esc(t.assignee)}</b></span></span>`:''}<span class="m">${view==='all'||view==='urgent'||view==='mine'||view==='byme'?`<span class="chip team">${esc(teamName(t.team))}</span>`:''}${t.type?`<span class="chip">${esc(t.type)}</span>`:''}${t.prio==='Urgent'?'<span class="chip urg">Urgent</span>':t.prio==='High'?'<span class="chip hi">High</span>':''}${t.due?`<span class="chip ${late?'late':''}">${late?'Overdue · ':'Due '}${esc(fd(t.due))}</span>`:''}${nl?`<span class="chip">${ICON_LINK}${nl}</span>`:''}${nc?`<span class="chip">${ICON_CM}${nc}</span>`:''}</span>${nx?`<button type="button" class="qm" data-next="${esc(t._id)}" title="Move to ${esc(nx)}" aria-label="Move to ${esc(nx)}">${nx==='Done'?'Done ✓':'→ '+esc(nx)}</button>`:''}</div>`}
+function fillAssignee(){const sel=$('#fa'),v=sel.value,names=[...new Set([...people,...tasks.map(t=>t.assignee).filter(Boolean)])];const h='<option value="">Anyone</option><option value="__none">Not assigned</option>'+names.map(n=>`<option value="${esc(n)}" ${n===v?'selected':''}>${esc(plabel(n))}</option>`).join('');if(sel.dataset.h!==h){sel.innerHTML=h;sel.dataset.h=h;sel.value=v}}
+function renderList(r){const td=today();const list=[...r].sort((a,b)=>((a.status==='Done')-(b.status==='Done'))||((a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:0)||(ord[a.prio||'Normal']-ord[b.prio||'Normal']));
+ $('#list').innerHTML=list.length?`<table><thead><tr><th>Brand</th><th>Task</th><th>Team</th><th>Assigned from</th><th>Assigned to</th><th>Type</th><th>Due</th><th>Priority</th><th>Progress</th><th>Status</th></tr></thead><tbody>${list.map(t=>{const cl=t.checklist||[],cd=cl.filter(c=>c.done).length,late=t.due&&t.due<td&&t.status!=='Done';
+  return `<tr data-id="${esc(t._id)}"><td><span class="bdot" style="background:${brandOf(t)==='ruhdies'?'#f9eb72':'#ffbcd6'}"></span>${brandOf(t)==='ruhdies'?'Ruhdies':'Asili'}</td><td class="tt">${esc(t.title)}${t.campaign?`<div class="camp">${esc(t.campaign)}</div>`:''}</td><td>${esc(teamName(t.team))}</td><td>${esc(aBy(t)||'—')}</td><td><select data-as="${esc(t._id)}" aria-label="Assigned to"><option value="">Not assigned</option>${[...new Set([...people,...(t.assignee?[t.assignee]:[])])].map(n=>`<option value="${esc(n)}" ${n===t.assignee?'selected':''}>${esc(n)}</option>`).join('')}</select></td><td>${esc(t.type||'—')}</td><td>${t.due?`<span class="chip ${late?'late':''}">${esc(fd(t.due))}</span>`:'—'}</td><td>${t.prio==='Urgent'?'<span class="chip urg">Urgent</span>':t.prio==='High'?'<span class="chip hi">High</span>':'Normal'}</td><td>${cl.length?cd+'/'+cl.length:'—'}</td><td><select data-st="${esc(t._id)}" aria-label="Status">${STATUSES.map(s=>`<option ${s===(t.status||'To do')?'selected':''}>${s}</option>`).join('')}</select></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">No tasks match.</p>'}
+
+function linkRow(l,u){return `<div class="lr"><input class="ll" placeholder="Name, e.g. Poster draft" value="${esc(l)}" aria-label="Link name"><input class="lu" type="url" inputmode="url" placeholder="Paste a Drive, Canva or Figma link" value="${esc(u)}" aria-label="Link"><button type="button" class="rm" aria-label="Remove link">×</button></div>`}
+function radios(name,opts,v){return `<div class="seg" role="radiogroup">`+opts.map(o=>`<label><input type="radio" name="${name}" value="${esc(o)}" ${o===v?'checked':''}><span>${esc(o)}</span></label>`).join('')+'</div>'}
+function show(on){$('#drw').classList.toggle('on',on);$('#dim').classList.toggle('on',on);if(!on&&unsubC){unsubC();unsubC=null}if(!on&&unsubA){unsubA();unsubA=null}if(on)setTimeout(()=>$('#dbody').querySelector('input,select,textarea')?.focus(),260)}
+function openTask(t){mode='task';edit=t||null;
+ const team=t?t.team:dup&&dup.team?dup.team:(TEAMS.some(x=>x[0]===view)?view:myTeam()||'');
+ const brand=t?brandOf(t):dup?brandOf(dup):($('#fb').value||store('tasks-site-brand')||'');
+ $('#dt').textContent=t?'Task':'New task';
+ const src=t||dup||null;
+ const links=(src&&src.links&&src.links.length?src.links:[{l:'',u:''}]);
+ const camps=[...new Set(tasks.map(x=>x.campaign).filter(Boolean))];
+ $('#dbody').innerHTML=`<div class="warn" id="warn" hidden></div>
+ <div class="fl w"><span>Brand <b>*</b></span><div class="seg" role="radiogroup" aria-label="Brand">${BRANDS.map(([id,n])=>`<label><input type="radio" name="brand" value="${id}" ${id===brand?'checked':''}><span>${n}</span></label>`).join('')}</div></div>
+ <label class="fl w"><span>Task <b>*</b></span><input name="title" autocomplete="off" value="${esc(src?src.title:'')}" placeholder="e.g. Design the Mother's Day post"></label>
+ <label class="fl"><span>For <b>*</b></span><select name="team"><option value="">Choose team…</option>${TEAMS.map(([id,n])=>`<option value="${id}" ${id===team?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+ <label class="fl"><span>Type</span><select name="type" id="typeSel">${typeOpts(team,src&&src.type)}</select></label>
+ <label class="fl"><span>Assigned from</span><select name="assignedBy">${(()=>{const cur=src?(src.assignedBy||(t?aBy(t):'')):'';const def=cur||myName||'';return '<option value="">—</option>'+[...new Set([...people,...(def?[def]:[])])].map(n=>`<option value="${esc(n)}" ${n===def?'selected':''}>${esc(plabel(n))}</option>`).join('')})()}</select></label>
+ <label class="fl"><span>Assigned to</span><select name="assignee"><option value="">Not assigned</option>${[...new Set([...people,...(src&&src.assignee?[src.assignee]:[])])].map(n=>`<option value="${esc(n)}" ${src&&n===src.assignee?'selected':''}>${esc(plabel(n))}</option>`).join('')}</select>${t&&t.assignee&&t.assignedAt?`<span class="asg">Assigned on ${esc(when(t.assignedAt))}</span>`:''}</label>
+ <label class="fl"><span>Campaign / collection</span><input name="campaign" list="campList" autocomplete="off" value="${esc(src?src.campaign:'')}" placeholder="e.g. Mother's Day"><datalist id="campList">${camps.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label>
+ <label class="fl"><span>Start date</span><input type="date" name="start" value="${esc(src?src.start:'')}"></label>
+ <label class="fl"><span>Due date</span><input type="date" name="due" value="${esc(src?src.due:'')}"></label>
+ <div class="fl w"><span>Priority</span>${radios('prio',PRIOS,src?src.prio||'Normal':'Normal')}</div>
+ <div class="fl w"><span>Status</span>${radios('status',STATUSES,t?t.status||'To do':(dup&&dup.status)||'To do')}</div>
+ <label class="fl w"><span>Details</span><textarea name="details" placeholder="What's needed, sizes, copy, references…">${esc(src?src.details:'')}</textarea></label>
+ <div class="fl w"><span>Checklist</span><div class="ck" id="ck">${(src&&src.checklist||[]).map(c=>ckRow(c.t,t?c.done:false)).join('')}</div><div class="ckbar"><button type="button" class="ghost" id="addStep">+ Add step</button><button type="button" class="ghost" id="useSteps" ${src&&src.checklist&&src.checklist.length?'hidden':''}>Use the usual steps</button></div></div>
+ <div class="fl w"><span>Files and links</span><div class="links" id="links">${links.map(x=>linkRow(x.l,x.u)).join('')}</div><button type="button" class="ghost" id="addLink">+ Add another link</button></div>
+ ${t?`<section class="hist" aria-label="History"><h3>History</h3><ul id="actlist"><li>Loading…</li></ul></section>`:''}
+ ${t?`<section class="cm" aria-label="Comments"><h3>Comments</h3><div class="cmlist" id="cmlist"><p class="empty">Loading…</p></div><div class="cmf"><textarea id="cmText" rows="1" placeholder="Write a comment…" aria-label="Write a comment"></textarea><button type="button" id="cmSend">Send</button></div></section>`:''}`;
+ $('#dfoot').innerHTML=`<button class="add">${t?'Save changes':'Add task'}</button>`+(t?'<button type="button" class="ghost" id="dupB">Duplicate</button>':'')+(t&&admin?'<button type="button" class="del" id="delB">Delete</button>':'')+(t?`<div class="meta">Added ${esc(when(t.ts))}${t.byName?' by '+esc(t.byName):''}${t.ets?' · updated '+esc(when(t.ets))+(t.ebyName?' by '+esc(t.ebyName):''):''}</div>`:'');
+ dup=null;
+ if(t){listenComments(t._id);listenActs(t._id)}show(true)}
+function typeOpts(team,v){const l=TYPES[team]||[];return '<option value="">Choose…</option>'+[...l,...(v&&!l.includes(v)?[v]:[]),'Other'].filter((x,i,a)=>a.indexOf(x)===i).map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}
+function ckRow(tx,done){return `<div class="cr ${done?'done':''}"><input type="checkbox" ${done?'checked':''} aria-label="Done"><input type="text" value="${esc(tx)}" placeholder="Step" aria-label="Step"><button type="button" class="rm" aria-label="Remove step">×</button></div>`}
+const readCk=()=>[...document.querySelectorAll('#ck .cr')].map(r=>({t:r.querySelector('input[type=text]').value.trim(),done:r.querySelector('input[type=checkbox]').checked})).filter(c=>c.t);
+function listenActs(id){if(unsubA){unsubA();unsubA=null}if(!db)return;try{unsubA=db.collection('activity').where('tid','==',id).limit(300).onSnapshot(s=>{acts[id]=s.docs.map(d=>d.data()).sort((a,b)=>b.at-a.at);drawActs(id)},()=>{})}catch(e){}}
+function drawActs(id){const box=$('#actlist');if(!box||!edit||edit._id!==id)return;const a=acts[id]||[];box.innerHTML=a.length?a.slice(0,40).map(x=>`<li><b>${esc(x.who||'Someone')}</b> ${esc(x.text)} · ${esc(when(x.at))}</li>`).join(''):'<li>No changes yet.</li>'}
+function logAct(tid,text){if(!db||!text)return;db.collection('activity').doc(newId()).set({tid,text,who:myName||'Someone',at:Date.now()}).catch(()=>{})}
+const LBL={title:'task name',team:'team',assignedBy:'assigned from',assignee:'assigned to',type:'type',campaign:'campaign',start:'start date',due:'due date',prio:'priority',status:'status',brand:'brand',details:'details'};
+function diffText(a,b){const out=[];for(const k of Object.keys(LBL)){const x=a[k]||'',y=b[k]||'';if(x===y)continue;if(k==='assignee'){out.push(y?'assigned it to '+y:'removed '+x+' from it');continue}if(k==='assignedBy'&&!b.assignee)continue;if(k==='details'){out.push('edited the details');continue}const sh=v=>k==='brand'?(v==='ruhdies'?'Ruhdies':'Asili'):k==='team'?teamName(v):(k==='due'||k==='start')?fd(v):v;out.push(`changed ${LBL[k]} ${x?'from '+sh(x)+' ':''}to ${y?sh(y):'empty'}`)}
+ const ca=a.checklist||[],cb=b.checklist||[];if(JSON.stringify(ca)!==JSON.stringify(cb))out.push(`updated the checklist (${cb.filter(c=>c.done).length}/${cb.length})`);
+ if(JSON.stringify(a.links||[])!==JSON.stringify(b.links||[]))out.push('updated the links');return out.join('; ')}
+function drawComments(id){const box=$('#cmlist');if(!box||!edit||edit._id!==id)return;const cs=comments[id]||[];
+ box.innerHTML=cs.length?cs.map(c=>`<article class="c ${c.uid&&c.uid===me?'mine':''}"><header><b>${esc(c.who||'Someone')}</b><time>${esc(when(c.at))}</time></header><p>${esc(c.text)}</p></article>`).join(''):'<p class="empty">No comments yet. Ask a question or leave feedback here.</p>'}
+function listenComments(id){if(unsubC){unsubC();unsubC=null}if(!db)return;
+ try{unsubC=db.collection('comments').where('tid','==',id).limit(500).onSnapshot(s=>{comments[id]=s.docs.map(d=>d.data()).sort((a,b)=>a.at-b.at);drawComments(id);render()},()=>drawComments(id))}catch(e){drawComments(id)}}
+async function loadAllComments(){if(!db)return;try{const s=await db.collection('comments').orderBy('at','desc').limit(1000).get();const m={};s.docs.forEach(d=>{const c=d.data();(m[c.tid]=m[c.tid]||[]).push(c)});Object.values(m).forEach(a=>a.sort((x,y)=>x.at-y.at));comments=m;render()}catch(e){}}
+
+$('#drw').addEventListener('submit',async e=>{e.preventDefault();if(!db)return;const f=e.target,btn=$('#dfoot .add');
+ if(mode==='pw'){const c=f.querySelector('[name=cur]').value,n1=f.querySelector('[name=n1]').value,n2=f.querySelector('[name=n2]').value,w=$('#warn');w.hidden=false;
+  if(n1.length<8){w.textContent='Use at least 8 characters.';return}if(n1!==n2){w.textContent='The two new passwords do not match.';return}
+  btn.disabled=true;try{await api('POST','/api/password',{current:c,next:n1});w.textContent='Password changed.';setTimeout(()=>show(false),900)}catch(err){w.textContent=err.message}btn.disabled=false;return}
+ if(mode==='acct'){const g=n=>f.querySelector('[name='+n+']').value.trim(),old=g('aemail_old'),body={name:g('aname'),email:g('aemail'),team:g('ateam'),role:g('arole'),title:g('atitle')};
+  btn.disabled=true;try{if(old){await api('PATCH','/api/users/'+encodeURIComponent(old),body);await drawAccounts('<div class="pwbox">Saved.</div>')}else{const r=await api('POST','/api/users',body);await drawAccounts(`<div class="pwbox">Added ${esc(body.name)}. Their password: ${esc(r.password)}</div>`)}$('#dfoot .add').textContent='Add person';loadPeople()}catch(err){const w=document.createElement('div');w.className='warn';w.textContent=err.message;$('#dbody').prepend(w)}btn.disabled=false;return}
+ if(mode==='people'){const pp=parsePeople(f.querySelector('[name=people]').value.split('\n').map(s=>s.trim()).filter(Boolean));if(!pp.names.length)return;btn.disabled=true;try{await db.doc('config/people').set(pp);show(false)}catch(err){btn.textContent='Could not save, try again'}btn.disabled=false;return}
+ const v={assignee:f.querySelector('[name=assignee]').value,type:f.querySelector('[name=type]').value,campaign:f.querySelector('[name=campaign]').value.trim(),start:f.querySelector('[name=start]').value,checklist:readCk(),brand:(f.querySelector('[name=brand]:checked')||{}).value||'',title:f.querySelector('[name=title]').value.trim(),team:f.querySelector('[name=team]').value,due:f.querySelector('[name=due]').value,prio:(f.querySelector('[name=prio]:checked')||{}).value||'Normal',status:(f.querySelector('[name=status]:checked')||{}).value||'To do',details:f.querySelector('[name=details]').value.trim(),
+  links:[...f.querySelectorAll('.lr')].map(r=>({l:r.querySelector('.ll').value.trim(),u:r.querySelector('.lu').value.trim()})).filter(x=>x.u||x.l)};
+ const miss=[];if(!v.brand)miss.push('Brand');if(!v.title)miss.push('Task');if(!v.team)miss.push('For');
+ const bad=v.links.find(x=>x.u&&!/^https?:\/\//i.test(x.u));
+ if(v.start&&v.due&&v.start>v.due)miss.push('a start date before the due date');
+ const w=$('#warn');if(miss.length||bad){w.hidden=false;w.textContent=miss.length?'Please fill in: '+miss.join(', '):'Links need to start with https:// (copy them from the address bar or the Share button).';w.scrollIntoView({block:'nearest'});return}
+ store('tasks-site-brand',v.brand);btn.disabled=true;btn.textContent='Saving…';
+ {const fromSel=f.querySelector('[name=assignedBy]').value;if(v.assignee){v.assignedBy=fromSel||myName||'';if(!edit||edit.assignee!==v.assignee)v.assignedAt=Date.now()}else{v.assignedBy='';v.assignedAt=0}}
+ try{if(edit){const dt=diffText(edit,v);if(dt){await db.collection('tasks').doc(edit._id).update({...v,ets:Date.now(),eby:me||'',ebyName:myName||''});logAct(edit._id,dt)}}else{const id=newId();await db.collection('tasks').doc(id).set({...v,_id:id,ts:Date.now(),by:me||'',byName:myName||''});logAct(id,v.assignee?'added this task and assigned it to '+v.assignee:'added this task')}show(false)}
+ catch(err){btn.disabled=false;btn.textContent='Could not save, try again';w.hidden=false;w.textContent='Save failed. You may only have view access to this page.'}});
+$('#dbody').addEventListener('click',async e=>{
+ if(e.target.id==='addLink'){$('#links').insertAdjacentHTML('beforeend',linkRow('',''));$('#links').lastElementChild.querySelector('.lu').focus();return}
+ const rm=e.target.closest('.rm');if(rm){const g=$('#links');if(g.children.length>1)rm.parentElement.remove();else g.querySelectorAll('input').forEach(i=>i.value='');return}
+ if(e.target.id==='cmSend'){sendComment();return}
+ if(e.target.id==='addStep'){$('#ck').insertAdjacentHTML('beforeend',ckRow('',false));$('#ck').lastElementChild.querySelector('input[type=text]').focus();return}
+ if(e.target.id==='useSteps'){const tm=$('#dbody [name=team]').value;if(!tm){const w=$('#warn');w.hidden=false;w.textContent='Choose the team first, then tap “Use the usual steps”.';return}$('#ck').innerHTML=(STEPS[tm]||[]).map(x=>ckRow(x,false)).join('');e.target.hidden=true;return}
+ const cr=e.target.closest('.cr .rm');if(cr){cr.parentElement.remove();return}});
+$('#dbody').addEventListener('change',async e=>{
+ if(e.target.name==='team'){const ts=$('#typeSel');ts.innerHTML=typeOpts(e.target.value,ts.value);const as=$('#dbody [name=assignee]'),on=people.filter(n=>PT[n]===e.target.value);if(as&&as.value&&PT[as.value]&&PT[as.value]!==e.target.value)as.value='';if(as&&on.length===1&&!as.value)as.value=on[0];return}
+ if(e.target.matches('.cr input[type=checkbox]')){e.target.parentElement.classList.toggle('done',e.target.checked);
+  if(edit&&db){const ck=readCk();try{await db.collection('tasks').doc(edit._id).update({checklist:ck,ets:Date.now(),eby:me||'',ebyName:myName||''});const st=e.target.parentElement.querySelector('input[type=text]').value.trim();logAct(edit._id,(e.target.checked?'ticked “':'unticked “')+st+'” ('+ck.filter(c=>c.done).length+'/'+ck.length+')');edit={...edit,checklist:ck}}catch(err){}}}});
+$('#dbody').addEventListener('keydown',e=>{if(e.target.id==='cmText'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();sendComment()}});
+async function sendComment(){const ta=$('#cmText'),b=$('#cmSend');if(!ta||!edit||!db)return;const text=ta.value.trim();if(!text)return;b.disabled=true;
+ try{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);await db.collection('comments').doc(id).set({tid:edit._id,text,at:Date.now(),uid:me||'',who:myName||'Someone'});ta.value=''}catch(err){b.textContent='Failed'}b.disabled=false}
+$('#dfoot').addEventListener('click',async e=>{if(e.target.id==='dupB'&&edit){const d={...edit,checklist:(edit.checklist||[]).map(c=>({t:c.t,done:false})),status:'To do',title:edit.title+' (copy)'};show(false);setTimeout(()=>{dup=d;openTask(null)},280);return}
+ if(e.target.id!=='delB')return;const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to delete for good';return}
+ try{await db.collection('tasks').doc(edit._id).delete();logAct(edit._id,'deleted “'+edit.title+'”');show(false)}catch(err){b.textContent='Could not delete'}});
+
+async function moveTo(t,s){if(!t||!db||t.status===s)return;const from=t.status||'To do';t.status=s;render();
+ try{await db.collection('tasks').doc(t._id).update({status:s,ets:Date.now(),eby:me||'',ebyName:myName||''});logAct(t._id,'moved it from '+from+' to '+s)}catch(err){t.status=from;render();$('#msg').hidden=false;$('#msg').textContent='Could not move the task: you may only have view access.'}}
+$('#board').addEventListener('click',e=>{if(e.target.closest('.qa'))return;const q=e.target.closest('[data-next]');if(q){e.stopPropagation();const t=tasks.find(x=>x._id===q.dataset.next);if(t)moveTo(t,NEXT[t.status||'To do']);return}
+ const c=e.target.closest('.card');if(c)openTask(tasks.find(t=>t._id===c.dataset.id))});
+$('#board').addEventListener('keydown',e=>{const c=e.target.closest('.card');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openTask(tasks.find(t=>t._id===c.dataset.id))}});
+$('#board').addEventListener('submit',async e=>{const f=e.target.closest('.qa');if(!f)return;e.preventDefault();const inp=f.querySelector('input'),title=inp.value.trim();if(!title||!db)return;
+ const team=TEAMS.some(x=>x[0]===view)?view:myTeam();const base={brand:f.dataset.b,title,status:f.dataset.s,prio:view==='urgent'?'Urgent':'Normal'};
+ if(!team){dup={...base,team:''};inp.value='';openTask(null);return}
+ inp.disabled=true;try{const id=newId();await db.collection('tasks').doc(id).set({...base,team,_id:id,ts:Date.now(),by:me||'',byName:myName||'',assignee:'',type:'',campaign:'',start:'',due:'',details:'',links:[],checklist:[]});logAct(id,'added this task');inp.value=''}catch(err){$('#msg').hidden=false;$('#msg').textContent='Could not add the task: you may only have view access.'}inp.disabled=false;
+ const again=document.querySelector(`.qa[data-b="${f.dataset.b}"][data-s="${f.dataset.s}"] input`);if(again)again.focus()});
+$('#list').addEventListener('change',e=>{const s=e.target.closest('[data-st]');if(s){moveTo(tasks.find(t=>t._id===s.dataset.st),s.value);return}const a=e.target.closest('[data-as]');if(a)assignTo(tasks.find(t=>t._id===a.dataset.as),a.value)});
+async function assignTo(t,n){if(!t||!db||t.assignee===n)return;const old=t.assignee||'';const upd={assignee:n,assignedBy:n?myName||'':'',assignedAt:n?Date.now():0,ets:Date.now(),eby:me||'',ebyName:myName||''};Object.assign(t,upd);render();
+ try{await db.collection('tasks').doc(t._id).update(upd);logAct(t._id,n?'assigned it to '+n:'removed '+old+' from it')}catch(err){$('#msg').hidden=false;$('#msg').textContent='Could not assign the task: you may only have view access.'}}
+$('#list').addEventListener('click',e=>{if(e.target.closest('select'))return;const tr=e.target.closest('tr[data-id]');if(tr)openTask(tasks.find(t=>t._id===tr.dataset.id))});
+document.querySelector('.vt').addEventListener('click',e=>{const b=e.target.closest('[data-vw]');if(!b)return;vw=b.dataset.vw;store('tasks-site-view',vw);render()});
+let dragId=null;
+$('#board').addEventListener('dragstart',e=>{if(e.target.closest('.qa'))return;const c=e.target.closest('.card');if(!c)return;dragId=c.dataset.id;e.dataTransfer.effectAllowed='move'});
+$('#board').addEventListener('dragover',e=>{const col=e.target.closest('.col');if(!col||!dragId)return;e.preventDefault();document.querySelectorAll('.col').forEach(x=>x.classList.toggle('drop',x===col))});
+$('#board').addEventListener('dragleave',e=>{if(!e.relatedTarget||!$('#board').contains(e.relatedTarget))document.querySelectorAll('.col').forEach(x=>x.classList.remove('drop'))});
+$('#board').addEventListener('drop',async e=>{const col=e.target.closest('.col');document.querySelectorAll('.col').forEach(x=>x.classList.remove('drop'));if(!col||!dragId||!db)return;e.preventDefault();
+ const t=tasks.find(x=>x._id===dragId),s=col.dataset.s,nb=col.dataset.b;dragId=null;if(!t||(t.status===s&&brandOf(t)===nb))return;const from=t.status||'To do',fb=brandOf(t);t.status=s;t.brand=nb;render();
+ try{await db.collection('tasks').doc(t._id).update({status:s,brand:nb,ets:Date.now(),eby:me||'',ebyName:myName||''});logAct(t._id,fb!==nb?'moved it to '+(nb==='ruhdies'?'Ruhdies':'Asili')+' · '+s:'moved it from '+from+' to '+s)}catch(err){$('#msg').textContent='Could not move the task: you may only have view access.'}});
+$('#stats').addEventListener('click',e=>{const bb=e.target.closest('[data-b]');if(bb){$('#fb').value=$('#fb').value===bb.dataset.b?'':bb.dataset.b;render();return}const b=e.target.closest('[data-f]');if(!b)return;const f=b.dataset.f;if(f==='urgent'){$('#fp').value='Urgent';$('#fd').value=''}else{$('#fd').value=f;$('#fp').value=''}render()});
+['#q','#fp','#fd','#fb','#fa'].forEach(s=>$(s).addEventListener('input',render));
+$('#addBtn').onclick=()=>openTask(null);
+$('#xb').onclick=$('#dim').onclick=()=>show(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#drw').classList.contains('on'))show(false)});
+function route(){const h=location.hash.slice(1);view=['all','urgent','mine','byme',...TEAMS.map(t=>t[0])].includes(h)?h:'all';render()}
+window.addEventListener('hashchange',route);
+
+async function api(m,u,b){const r=await fetch(u,{method:m,credentials:'same-origin',headers:b!==undefined?{'Content-Type':'application/json'}:{},body:b!==undefined?JSON.stringify(b):undefined});let j=null;try{j=await r.json()}catch(e){}
+ if(r.status===401&&!u.endsWith('/login')){signedOut();const e=new Error('signin');e.status=401;throw e}
+ if(!r.ok){const e=new Error((j&&j.error)||'Something went wrong');e.status=r.status;throw e}return j}
+function makeDb(){const subs=new Set();const refresh=()=>setTimeout(()=>subs.forEach(f=>f()),50);
+ const snap=(id,d)=>({id,exists:!!d,data:()=>d||undefined});
+ function docRef(col,id){const u='/api/doc/'+encodeURIComponent(col)+'/'+encodeURIComponent(id);return{
+  get:async()=>{const j=await api('GET',u);return snap(id,j.data)},
+  set:async d=>{await api('PUT',u,d);refresh()},update:async d=>{await api('PATCH',u,d);refresh()},delete:async()=>{await api('DELETE',u);refresh()},
+  onSnapshot:(cb,err)=>{let last=null;const f=async()=>{try{const j=await api('GET',u);const k=JSON.stringify(j.data);if(k!==last){last=k;cb(snap(id,j.data))}}catch(e){if(err)err(e)}};subs.add(f);f();const t=setInterval(()=>{if(!document.hidden)f()},8000);return()=>{subs.delete(f);clearInterval(t)}}}}
+ function query(col,w,o,l){const url=()=>{const p=new URLSearchParams();if(w){p.set('f',w[0]);p.set('v',w[1])}if(o){p.set('order',o[0]);p.set('dir',o[1]||'asc')}p.set('limit',l||1000);return '/api/docs/'+encodeURIComponent(col)+'?'+p};
+  const run=async()=>{const j=await api('GET',url());return{docs:j.map(x=>snap(x.id,x.data))}};
+  return{where:(f,op,v)=>query(col,[f,v],o,l),orderBy:(f,d)=>query(col,w,[f,d],l),limit:n=>query(col,w,o,n),get:run,doc:id=>docRef(col,id),
+   onSnapshot:(cb,err)=>{let last=null;const f=async()=>{try{const sn=await run();const k=JSON.stringify(sn.docs.map(d=>[d.id,d.data()]));if(k!==last){last=k;cb(sn)}}catch(e){if(err)err(e)}};subs.add(f);f();const t=setInterval(()=>{if(!document.hidden)f()},6000);return()=>{subs.delete(f);clearInterval(t)}}}}
+ return{collection:c=>query(c),doc:p=>{const i=p.indexOf('/');return docRef(p.slice(0,i),p.slice(i+1))}}}
+function showMe(){$('#meBox').hidden=!myName;$('#meName').textContent=plabel(myName)}
+async function loadPeople(){try{const ps=await api('GET','/api/people');if(ps.length){people=ps.map(p=>p.name);PT={};PR={};ps.forEach(p=>{if(p.team)PT[p.name]=p.team;else if(p.title||p.role!=='team')PR[p.name]=p.title||(p.role==='owner'?'Brand owner':'Manager')})}}catch(e){}showMe();render()}
+$('#meChg').onclick=()=>{mode='pw';edit=null;$('#dt').textContent='Change your password';
+ $('#dbody').innerHTML='<div class="warn" id="warn" hidden></div><label class="fl w"><span>Current password</span><input type="password" name="cur" autocomplete="current-password"></label><label class="fl w"><span>New password (at least 8 characters)</span><input type="password" name="n1" autocomplete="new-password"></label><label class="fl w"><span>New password again</span><input type="password" name="n2" autocomplete="new-password"></label>';
+ $('#dfoot').innerHTML='<button class="add">Change password</button>';show(true)};
+$('#meOut').onclick=async()=>{try{await api('POST','/api/logout',{})}catch(e){}signedOut()};
+const TEAM_OPTS=t=>'<option value="">No team</option>'+TEAMS.map(([id,n])=>`<option value="${id}" ${id===t?'selected':''}>${esc(n)}</option>`).join('');
+const ROLE_OPTS=r=>[['team','Team'],['manager','Manager'],['owner','Owner']].map(([v,n])=>`<option value="${v}" ${v===r?'selected':''}>${n}</option>`).join('');
+async function drawAccounts(note){let us=[];try{us=await api('GET','/api/users')}catch(e){$('#dbody').innerHTML='<div class="warn">Could not load the team.</div>';return}
+ $('#dbody').innerHTML=(note||'')+us.map(u=>`<div class="usr"><b>${esc(u.name)}</b><small>${esc(u.email)} · ${u.role==='owner'?'Owner':u.role==='manager'?'Manager':'Team'}${u.team?' · '+esc(teamName(u.team)):''}${u.title?' · '+esc(u.title):''}</small><span class="sp"></span><button type="button" data-edu="${esc(u.email)}">Edit</button><button type="button" data-reset="${esc(u.email)}">Reset password</button>${u.email===meEmail?'':`<button type="button" class="rmu" data-rm="${esc(u.email)}">Remove</button>`}</div>`).join('')+
+ `<h3 style="grid-column:1/-1;margin-top:10px;font-size:16px" id="acTitle">Add a person</h3><input type="hidden" name="aemail_old" value="">
+ <label class="fl"><span>Name</span><input name="aname" autocomplete="off" placeholder="e.g. Khadija"></label><label class="fl"><span>Email</span><input name="aemail" type="email" autocomplete="off" placeholder="name@gmail.com"></label>
+ <label class="fl"><span>Team</span><select name="ateam">${TEAM_OPTS('')}</select></label><label class="fl"><span>Access</span><select name="arole">${ROLE_OPTS('team')}</select></label>
+ <label class="fl w"><span>Title (for people without a team)</span><input name="atitle" autocomplete="off" placeholder="e.g. Brand owner"></label>`;
+ accUsers=us}
+let accUsers=[],meEmail='';
+$('#teamBtn').onclick=()=>{mode='acct';edit=null;$('#dt').textContent='Team accounts';$('#dbody').innerHTML='<p class="empty">Loading…</p>';
+ $('#dfoot').innerHTML='<button class="add">Add person</button><div class="meta">Managers and the owner can add people, reset passwords and delete tasks. Everyone can add, assign and comment on tasks.</div>';show(true);drawAccounts()};
+$('#dbody').addEventListener('click',async e=>{const b=e.target.closest('[data-reset],[data-rm],[data-edu]');if(!b||mode!=='acct')return;
+ if(b.dataset.edu){const u=accUsers.find(x=>x.email===b.dataset.edu);if(!u)return;const f=$('#drw');f.querySelector('[name=aname]').value=u.name;f.querySelector('[name=aemail]').value=u.email;f.querySelector('[name=aemail]').disabled=true;f.querySelector('[name=aemail_old]').value=u.email;f.querySelector('[name=ateam]').value=u.team||'';f.querySelector('[name=arole]').value=u.role;f.querySelector('[name=atitle]').value=u.title||'';$('#acTitle').textContent='Edit '+u.name;$('#dfoot .add').textContent='Save changes';$('#acTitle').scrollIntoView({block:'nearest'});return}
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent=b.dataset.reset?'Tap again to reset':'Tap again to remove';return}
+ try{if(b.dataset.reset){const r=await api('POST','/api/users/reset',{email:b.dataset.reset});b.outerHTML=`<div class="pwbox">New password: ${esc(r.password)}</div>`}else{await api('DELETE','/api/users/'+encodeURIComponent(b.dataset.rm));drawAccounts();loadPeople()}}catch(err){b.textContent=err.message}});
+async function start(){route();
+ $('#gate').hidden=true;let u;try{u=await api('GET','/api/me')}catch(e){if(e.status!==401){$('#msg').textContent='Could not reach the server. Check your internet and refresh.'}return}
+ me=u.email;meEmail=u.email;myName=u.name;admin=['manager','owner'].includes(u.role);$('#teamBtn').hidden=!admin;$('#gate').hidden=true;
+ db=makeDb();user=null;await loadPeople();
+ db.collection('tasks').orderBy('ts','desc').limit(1000).onSnapshot(s=>{tasks=s.docs.map(d=>({...d.data(),_id:d.data()._id||d.id}));$('#msg').textContent='';$('#msg').hidden=true;render();
+  if(edit){const t=tasks.find(x=>x._id===edit._id);if(t)edit=t}},e=>{if(e.status!==401){$('#msg').hidden=false;$('#msg').textContent='Could not load tasks: '+(e&&e.message||e)}});
+ loadAllComments();setInterval(()=>{if(db&&!document.hidden&&!$('#drw').classList.contains('on')){loadAllComments();loadPeople()}},60000)}
+function signedOut(){db=null;me=null;myName='';tasks=[];comments={};$('#gate').hidden=false;$('#gPw').value='';show(false);setTimeout(()=>($('#gEmail').value?$('#gPw'):$('#gEmail')).focus(),50)}
+$('#gate').addEventListener('submit',async e=>{e.preventDefault();const em=$('#gEmail').value.trim(),pw=$('#gPw').value,er=$('#gErr');er.textContent='';
+ if(!em||!pw){er.textContent='Type your email and password.';return}$('#gBtn').textContent='Signing in…';
+ try{await api('POST','/api/login',{email:em,password:pw});$('#gPw').value='';$('#gate').hidden=true;await start()}catch(err){er.textContent=err.status===401?'Wrong email or password.':err.message}$('#gBtn').textContent='Sign in'});
+start().then(()=>{if(!db)signedOut()});
+}
+</script>
+</body></html>
