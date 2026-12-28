@@ -1,0 +1,39 @@
+# Keeps one branch per app up to date, so each GoDaddy app can follow its own branch.
+# Every change pushed to main (by Claude or by anyone editing on GitHub) is copied here
+# within a minute, and GoDaddy then redeploys that app automatically.
+#   asili-care-desk/   ->  branch deploy-asili
+#   ruhdies-care-desk/ ->  branch deploy-ruhdies
+#   tasks-board/       ->  branch deploy-tasks
+name: Update app branches
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: deploy-branches
+  cancel-in-progress: false
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Copy each app folder to its own branch
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for pair in "asili-care-desk:deploy-asili" "ruhdies-care-desk:deploy-ruhdies" "tasks-board:deploy-tasks"; do
+            dir="${pair%%:*}"; branch="${pair##*:}"
+            sha=$(git subtree split --prefix="$dir" HEAD)
+            # Only push when the app folder actually changed, so untouched apps don't redeploy.
+            if [ "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" != "$sha" ]; then
+              git push --force origin "$sha:refs/heads/$branch"
+              echo "Updated $branch"
+            else
+              echo "$branch already up to date"
+            fi
+          done
