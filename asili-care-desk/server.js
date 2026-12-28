@@ -26,7 +26,11 @@ pool.on('error', e => console.error('Database connection error', e.message));
 const q = (text, params) => pool.query(text, params);
 
 async function setup() {
-  if (DB_SCHEMA) await q(`create schema if not exists "${DB_SCHEMA}"`);
+  if (DB_SCHEMA) {
+    // Create the section only if it is missing: the site's database account may not be allowed to create sections.
+    const { rows } = await q(`select 1 from pg_namespace where nspname = $1`, [DB_SCHEMA]);
+    if (!rows[0]) await q(`create schema "${DB_SCHEMA}"`);
+  }
   await q(`create table if not exists users (
     email text primary key, name text not null, role text not null default 'team',
     pass_hash text not null, created_at timestamptz not null default now())`);
